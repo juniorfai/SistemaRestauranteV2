@@ -30,6 +30,18 @@
 		X-Frame-Options DENY
 		Referrer-Policy strict-origin-when-cross-origin
 		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+
+		# Fuerza HTTPS durante un año una vez el navegador entra por https (en :80 local lo ignora).
+		# Sin includeSubDomains ni preload: no afecta a otros subdominios del mismo dominio.
+		Strict-Transport-Security "max-age=31536000"
+
+		# Content-Security-Policy: red de seguridad contra XSS. Solo se carga código y datos de este
+		# mismo origen; el token (en localStorage) no se puede enviar a otro servidor (connect-src 'self').
+		# Los dos hash de script-src son el script del tema de index.html y el onload con que Angular
+		# difiere la hoja de estilos; si cambian habrá que recalcularlos (ng build + sha256 en base64).
+		# style-src permite estilos en línea porque Angular incrusta el CSS crítico al compilar.
+		Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-hashes' 'sha256-45SCaYJxFAYh6y8Reb/VsH6Qed1expFQAsXbumGLp/w=' 'sha256-MhtPZXr7+LpJUY5qtMutB+qWfQtMaPccfe7QXtCcEYc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'"
+
 		-Server
 	}
 
